@@ -1,5 +1,5 @@
 These directions will guide you through setting up Grav Skeleton Open Matter Course Hub on `/cs/websites/opencoursehub.cs.sfu.ca/`  
-Template created by Paul Hibbitts; directions written by Brian Fraser.
+Grav Open Course Hub Skeleton created by Paul Hibbitts, directions written by Brian Fraser.
 
 # SSH Access to Server
 Connect to SFU CS's linux server:  
