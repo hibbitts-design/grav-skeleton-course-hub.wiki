@@ -1,0 +1,114 @@
+These directions will guide you through setting up Grav Skeleton Open Matter Course Hub on `/cs/websites/opencoursehub.cs.sfu.ca/`  
+Template created by Paul Hibbitts; directions written by Brian Fraser.
+
+# SSH Access to Server
+Connect to SFU CS's linux server:  
+    `$ ssh linux.cs.sfu.ca`  
+Create a folder for yourself  
+    `$ cd /cs/websites/opencoursehub.cs.sfu.ca/`  
+    `$ mkdir yourSfuId`  (change it to your actual SFU ID)  
+    `$ cd yourSfuId`
+
+# Grav Open Course Hub Releases
+Find your preferred Grav Open Matter Course Hub template option from [Paul's releases](https://github.com/hibbitts-design/grav-skeleton-course-hub/releases). For more information, see [Paul's blog](https://www.hibbittsdesign.org/blog/).
+
+Brian's choice (2020) is `grav-skeleton-open-matter-multicoursegroups-hub-site.zip`
+
+
+## Grav Site template
+Download the template of your choice (fill in the correct full path). For example, it might look like:  
+`$ cd /cs/websites/opencoursehub.cs.sfu.ca/bfraser`  
+`$ wget https://github.com/hibbitts-design/grav-skeleton-course-hub/releases/download/v3.0.0/grav-skeleton-open-matter-multicourse-hub-site.zip`
+
+Extract Paul template's ZIP (may need to use sudo for each command if doing this on a home machine). Change `grav-cms` to another name if you prefer.  
+`$ unzip grav-skeleton-open-matter-multicourse-hub-site.zip`  
+`$ mv grav-skeleton-open-matter-multicourse-hub-site   grav-cms`  
+`$ chmod -R 777 grav-cms`  
+
+View your website  
+`https://opencoursehub.cs.sfu.ca/yourSfuId/grav-cms/` (change yourSfuId)  
+If you are getting a blank page then double check the `chmod` command
+
+
+
+If on a personal machine, you may need to enable the Grav Admin panel:  
+`$ cd /var/www/html/grav-course-websites`  
+`$ sudo bin/gpm install admin`
+
+
+
+
+# CS Server
+To browse to the server, use the URL:  
+    `https://opencoursehub.cs.sfu.ca/yourSfuId/grav-cms/`  (change yourSfuId)
+
+To access the admin panel, use the URL:  
+    `https://opencoursehub.cs.sfu.ca/bfraser/grav-cms/admin/`  (change yourSfuId)
+
+## Admin and Sync Plugin Setup
+The content of your website can be pulled automatically from a GitLab repo.
+1. Create GitLab repo with an initial commit (creates master!)
+2. Access the admin panel, use the URL:
+    `https://opencoursehub.cs.sfu.ca/bfraser/grav-cms/admin/`  (change yourSfuId)
+3. Set a new user name and password for yourself. Don't use your SFU password.
+4. In the Grav admin panel, browse to Plugins --> Git Sync
+5. Configure with:
+    * Hosting Service: Other
+    * Git Repository: https://csil-git1.cs.surrey.sfu.ca/bfraser/grav-course-websites.git (MUST BE HTTPS)
+    * Git User: yourSfuId  (change to your ID; for example, mine is `bfraser`!)
+    * Git Password or Token:
+      - Go to your Git (GitLab?) repository
+      - Go to Settings --> Access Tokens
+      - Name it, such as "Grav Website Access Token"
+      - Check the scopes "API" button
+      - Create the project access token and copy to Grav
+    * Web Hook Secret: "Enabled"
+6. In GitLab, setup a webhook to notify Grav on repo changes
+    * Setup in GitLab at   
+      `https://csil-git1.cs.surrey.sfu.ca/yourUserId/yourRepo/settings/hooks`
+    * Integration URL:  
+      `https://opencoursehub.cs.sfu.ca/yourUserId/grav-cms/_git-sync-boteuhoeuxyzoeuxyzxyz`  
+        (last part changes; copy it from Grav Git Plugin page)
+    * Secret Token:     copy "Web Hook Secret" from grav git plugin page
+    * Trigger:          Select **"Push Events"** and **"Enable SSL verification"**
+7. In Grav Admin's Git Plugin page, setup folders to Sync: `pages`, `themes`, `solutions` (**not** `config`: blows away this setup!)
+
+
+
+# Creating a locked `solutions` folder
+If you want to use SFU's authentication to lock access to some course solutions (via .htaccess files), you can
+create a sym-link to a folder which will be served by Apache instead of Grav. Grav is unable to connect to 
+SFU's authentication; however, we can link a `solutions/` folder in with our Grav setup (change yourSfuId):
+```
+$ ssh linux.cs.sfu.ca
+$ cd /cs/websites/opencoursehub.cs.sfu.ca/yourSfuId  
+$ mkdir grav-cms/user/solutions
+$ touch grav-cms/user/solutions/placeholder.txt
+$ chmod -R 777 grav-cms/user/solutions/
+$ ln -s grav-cms/user/solutions solutions
+```
+Now, from your website, you can use an HTML link to link to the solutions page. Note that 
+standard markdown links won't work, so you'll need something like:   
+`<a href="../../solutions/placeholder.txt">Solutions folder</a>`
+
+If you are hosting multiple courses, I suggest creating folders for each class in the `solutions/` folder, such as for CMPT 101:  
+`$ mkdir grav-cms/user/solutions/101`
+
+To lock a folder to only registered users in the course, place the following in a `.htaccess` file in that folder, such as in `grav-cms/user/solutions/101/.htaccess`
+```
+AuthType CAS
+
+# Allow view folder listing
+Options +Indexes
+
+<Files *>
+#---- this line allows students/TAs
+#  COMMENT OUT when maillists flip to next semester
+require cas-attribute member:cmpt-433
+require cas-attribute member:cmpt-433-help
+
+require user bfraser                           # Replace with your ID! 
+require local                                  # Access to home repo (local user)
+require cas-attribute member:cmpt-cas-operator # CSIL Admin
+</Files>
+```e to the grav-skeleton-course-hub wiki!
