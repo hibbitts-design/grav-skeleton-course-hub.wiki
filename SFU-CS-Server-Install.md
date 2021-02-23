@@ -37,7 +37,7 @@ To access the admin panel, use the URL:
 
 ## Admin and Sync Plugin Setup for SFU GitLab
 The content of your website can be pulled automatically from a GitLab repo.
-1. Create GitLab repo with an initial commit (creates branch)
+1. Create GitLab repo with an initial commit (for example, chose the `Initialize repository with a README` option when creating repo)
 2. Access the admin panel, use the URL:
     `https://opencoursehub.cs.sfu.ca/yourSfuId/grav-cms/admin/`  (change yourSfuId to your actual SFU ID) 
 3. Set a new user name and password for yourself. Don't use your SFU password.
