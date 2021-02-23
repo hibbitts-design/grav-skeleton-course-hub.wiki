@@ -19,7 +19,7 @@ Download the template of your choice (fill in the correct full path). For exampl
 `$ cd /cs/websites/opencoursehub.cs.sfu.ca/yourSfuId`  (change yourSfuId to your actual SFU ID)  
 `$ wget https://github.com/hibbitts-design/grav-skeleton-course-hub/releases/latest/download/grav-skeleton-open-matter-course-hub-site.zip`
 
-Extract Paul template's ZIP (may need to use sudo for each command if doing this on a home machine). Change `grav-cms` to another name if you prefer.  
+Extract Paul template's ZIP (may need to use sudo for each command if doing this on a home machine). Change `grav` to another name if you prefer. 
 `$ unzip grav-skeleton-open-matter-multicourse-hub-site.zip`  
 `$ mv grav-skeleton-open-matter-multicourse-hub-site   grav-cms`  
 `$ chmod -R 777 grav-cms`  
