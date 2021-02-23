@@ -3,7 +3,7 @@ Grav Open Course Hub Skeleton created by Paul Hibbitts, directions written by Br
 
 # SSH Access to Server
 Connect to SFU CS's linux server:  
-    `$ ssh linux.cs.sfu.ca`  
+    `$ ssh yourSfuId@linux.cs.sfu.ca`  
 Create a folder for yourself  
     `$ cd /cs/websites/opencoursehub.cs.sfu.ca/`  
     `$ mkdir yourSfuId`  (change it to your actual SFU ID)  
