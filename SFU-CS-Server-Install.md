@@ -46,13 +46,15 @@ The content of your website can be pulled automatically from a GitLab repo.
     * Hosting Service: Other
     * Git User: yourSfuId  (change yourSfuId to your actual SFU ID)
     * Git Password or Token:
-      - Go to your Git (GitLab?) repository
+      - Go to your GitLab repository
       - Go to Settings --> Access Tokens
       - Name it, such as "Grav Website Access Token"
       - Check the scopes "API" button
-      - Create the project access token and copy to Grav
-    * Git Repository: https://csil-git1.cs.surrey.sfu.ca/yourSfuId/grav-course-websites.git (MUST BE HTTPS)
-    * Web Hook Secret: "Enabled"
+      - Create the project access token and copy to Grav `Git Password or Token` field
+    * Git Repository: 
+      - Go to your GitLab repository
+      - On repo home page, click Clone and then copy the HTTPS address shown (for example, https://csil-git1.cs.surrey.sfu.ca/bfraser/grav-course-websites.git)
+      - Paste this URL into the Git Sync plugin field "Git Repository (HTTPS only)"
 6. In GitLab, setup a webhook to notify Grav on repo changes
     * Setup in GitLab at   
       `https://csil-git1.cs.surrey.sfu.ca/yourUserId/yourRepo/settings/hooks`  (change yourSfuId to your actual SFU ID)
