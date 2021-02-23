@@ -14,7 +14,6 @@ Find your preferred Grav Open Matter Course Hub template option from [Paul's rel
 
 Brian's choice (2020) is `grav-skeleton-open-matter-multicoursegroups-hub-site.zip`
 
-
 ## Grav Site template
 Download the template of your choice (fill in the correct full path). For example, it might look like:  
 `$ cd /cs/websites/opencoursehub.cs.sfu.ca/bfraser`  
@@ -29,14 +28,9 @@ View your website
 `https://opencoursehub.cs.sfu.ca/yourSfuId/grav-cms/` (change yourSfuId)  
 If you are getting a blank page then double check the `chmod` command
 
-
-
 If on a personal machine, you may need to enable the Grav Admin panel:  
 `$ cd /var/www/html/grav-course-websites`  
 `$ sudo bin/gpm install admin`
-
-
-
 
 # CS Server
 To browse to the server, use the URL:  
@@ -73,9 +67,7 @@ The content of your website can be pulled automatically from a GitLab repo.
     * Trigger:          Select **"Push Events"** and **"Enable SSL verification"**
 7. In Grav Admin's Git Plugin page, setup folders to Sync: `pages`, `themes`, `solutions` (**not** `config`: blows away this setup!)
 
-
-
-# Creating a locked `solutions` folder
+# Creating a locked `solutions` folder (Optional)
 If you want to use SFU's authentication to lock access to some course solutions (via .htaccess files), you can
 create a sym-link to a folder which will be served by Apache instead of Grav. Grav is unable to connect to 
 SFU's authentication; however, we can link a `solutions/` folder in with our Grav setup (change yourSfuId):
