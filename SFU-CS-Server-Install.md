@@ -37,14 +37,14 @@ To access the admin panel, use the URL:
 
 ## Admin and Sync Plugin Setup for SFU GitLab
 The content of your website can be pulled automatically from a GitLab repo.
-1. Create GitLab repo with an initial commit (creates master!)
+1. Create GitLab repo with an initial commit (creates branch)
 2. Access the admin panel, use the URL:
     `https://opencoursehub.cs.sfu.ca/yourSfuId/grav-cms/admin/`  (change yourSfuId to your actual SFU ID) 
 3. Set a new user name and password for yourself. Don't use your SFU password.
 4. In the Grav admin panel, browse to Plugins --> Git Sync
 5. Configure with:
     * Hosting Service: Other
-    * Git Repository: https://csil-git1.cs.surrey.sfu.ca/bfraser/grav-course-websites.git (MUST BE HTTPS)
+    * Git Repository: https://csil-git1.cs.surrey.sfu.ca/yourSfuId/grav-course-websites.git (MUST BE HTTPS)
     * Git User: yourSfuId  (change yourSfuId to your actual SFU ID)
     * Git Password or Token:
       - Go to your Git (GitLab?) repository
@@ -95,7 +95,7 @@ Options +Indexes
 require cas-attribute member:cmpt-433
 require cas-attribute member:cmpt-433-help
 
-require user bfraser                           # Replace with your ID! 
+require user yourSfuId                         # Change yourSfuId to your actual SFU ID
 require local                                  # Access to home repo (local user)
 require cas-attribute member:cmpt-cas-operator # CSIL Admin
 </Files>
