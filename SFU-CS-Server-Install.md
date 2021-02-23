@@ -12,7 +12,7 @@ Create a folder for yourself
 # Grav Open Course Hub Releases
 Find your preferred Grav Open Matter Course Hub template option from [Grav Open Course Hub releases](https://github.com/hibbitts-design/grav-skeleton-course-hub/releases). For more information, see the [Grav Open Course Hub documentation](https://learn.hibbittsdesign.org/opencoursehub).
 
-For a simple single course install, the `grav-skeleton-open-matter-course-hub-site.zip` is suggested, while for either multiple terms and/or courses the `grav-skeleton-open-matter-multicourse-hub-site.zip` is suggested.
+For a simple single course install, the `grav-skeleton-open-matter-course-hub-site.zip` is suggested, while for either multiple terms and/or courses the `grav-skeleton-open-matter-multicourse-hub-site.zip` is suggested. Brian's choice (2020) is `grav-skeleton-open-matter-multicourse-hub-site.zip`
 
 ## Grav Site template
 Download the template of your choice (fill in the correct full path). For example, it might look like:  
