@@ -21,25 +21,25 @@ Download the template of your choice (fill in the correct full path). For exampl
 
 Extract Paul template's ZIP (may need to use sudo for each command if doing this on a home machine). Change `grav` to another name if you prefer. 
 `$ unzip grav-skeleton-open-matter-multicourse-hub-site.zip`  
-`$ mv grav-skeleton-open-matter-multicourse-hub-site   grav-cms`  
-`$ chmod -R 777 grav-cms`  
+`$ mv grav-skeleton-open-matter-multicourse-hub-site   grav`  
+`$ chmod -R 777 grav`  
 
 View your website  
-`https://opencoursehub.cs.sfu.ca/yourSfuId/grav-cms/`  (change yourSfuId to your actual SFU ID) 
+`https://opencoursehub.cs.sfu.ca/yourSfuId/grav/`  (change yourSfuId to your actual SFU ID) 
 If you are getting a blank page then double check the `chmod` command
 
 # CS Server
 To browse to the server, use the URL:  
-    `https://opencoursehub.cs.sfu.ca/yourSfuId/grav-cms/`  (change yourSfuId to your actual SFU ID) 
+    `https://opencoursehub.cs.sfu.ca/yourSfuId/grav/`  (change yourSfuId to your actual SFU ID) 
 
 To access the admin panel, use the URL:  
-    `https://opencoursehub.cs.sfu.ca/yourSfuId/grav-cms/admin/`  (change yourSfuId to your actual SFU ID) 
+    `https://opencoursehub.cs.sfu.ca/yourSfuId/grav/admin/`  (change yourSfuId to your actual SFU ID) 
 
 ## Admin and Sync Plugin Setup for SFU GitLab
 The content of your website can be pulled automatically from a GitLab repo.
 1. Create GitLab repo with an initial commit (for example, chose the `Initialize repository with a README` option when creating repo)
 2. Access the admin panel, use the URL:
-    `https://opencoursehub.cs.sfu.ca/yourSfuId/grav-cms/admin/`  (change yourSfuId to your actual SFU ID) 
+    `https://opencoursehub.cs.sfu.ca/yourSfuId/grav/admin/`  (change yourSfuId to your actual SFU ID) 
 3. Set a new user name and password for yourself. Don't use your SFU password.
 4. In the Grav admin panel, browse to Plugins --> Git Sync
 5. Configure with:
@@ -59,7 +59,7 @@ The content of your website can be pulled automatically from a GitLab repo.
     * Setup in GitLab at   
       `https://csil-git1.cs.surrey.sfu.ca/yourUserId/yourRepo/settings/hooks`  (change yourSfuId to your actual SFU ID)
     * Integration URL:  
-      `https://opencoursehub.cs.sfu.ca/yourUserId/grav-cms/_git-sync-xxxxxxxxxxxxxxxxxxxx`  
+      `https://opencoursehub.cs.sfu.ca/yourUserId/grav/_git-sync-xxxxxxxxxxxxxxxxxxxx`  
         (copy the actual URL from the Grav Git Sync Plugin page)
     * Secret Token:     copy "Web Hook Secret" from grav git plugin page
     * Trigger:          Select **"Push Events"** and **"Enable SSL verification"**
@@ -72,19 +72,19 @@ SFU's authentication; however, we can link a `solutions/` folder in with our Gra
 ```
 $ ssh linux.cs.sfu.ca
 $ cd /cs/websites/opencoursehub.cs.sfu.ca/yourSfuId  
-$ mkdir grav-cms/user/solutions
-$ touch grav-cms/user/solutions/placeholder.txt
-$ chmod -R 777 grav-cms/user/solutions/
-$ ln -s grav-cms/user/solutions solutions
+$ mkdir grav/user/solutions
+$ touch grav/user/solutions/placeholder.txt
+$ chmod -R 777 grav/user/solutions/
+$ ln -s grav/user/solutions solutions
 ```
 Now, from your website, you can use an HTML link to link to the solutions page. Note that 
 standard markdown links won't work, so you'll need something like:   
 `<a href="../../solutions/placeholder.txt">Solutions folder</a>`
 
 If you are hosting multiple courses, I suggest creating folders for each class in the `solutions/` folder, such as for CMPT 101:  
-`$ mkdir grav-cms/user/solutions/101`
+`$ mkdir grav/user/solutions/101`
 
-To lock a folder to only registered users in the course, place the following in a `.htaccess` file in that folder, such as in `grav-cms/user/solutions/101/.htaccess`
+To lock a folder to only registered users in the course, place the following in a `.htaccess` file in that folder, such as in `grav/user/solutions/101/.htaccess`
 ```
 AuthType CAS
 
