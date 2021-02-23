@@ -44,7 +44,6 @@ The content of your website can be pulled automatically from a GitLab repo.
 4. In the Grav admin panel, browse to Plugins --> Git Sync
 5. Configure with:
     * Hosting Service: Other
-    * Git Repository: https://csil-git1.cs.surrey.sfu.ca/yourSfuId/grav-course-websites.git (MUST BE HTTPS)
     * Git User: yourSfuId  (change yourSfuId to your actual SFU ID)
     * Git Password or Token:
       - Go to your Git (GitLab?) repository
@@ -52,6 +51,7 @@ The content of your website can be pulled automatically from a GitLab repo.
       - Name it, such as "Grav Website Access Token"
       - Check the scopes "API" button
       - Create the project access token and copy to Grav
+    * Git Repository: https://csil-git1.cs.surrey.sfu.ca/yourSfuId/grav-course-websites.git (MUST BE HTTPS)
     * Web Hook Secret: "Enabled"
 6. In GitLab, setup a webhook to notify Grav on repo changes
     * Setup in GitLab at   
@@ -61,7 +61,7 @@ The content of your website can be pulled automatically from a GitLab repo.
         (copy the actual URL from the Grav Git Sync Plugin page)
     * Secret Token:     copy "Web Hook Secret" from grav git plugin page
     * Trigger:          Select **"Push Events"** and **"Enable SSL verification"**
-7. In Grav Admin's Git Plugin page, setup folders to Sync: just `pages` is recommended to begin with.
+7. In Grav Admin's Git Plugin page, setup folders to Sync: just `Pages` is recommended to begin with.
 
 # Creating a locked `solutions` folder (Optional)
 If you want to use SFU's authentication to lock access to some course solutions (via .htaccess files), you can
