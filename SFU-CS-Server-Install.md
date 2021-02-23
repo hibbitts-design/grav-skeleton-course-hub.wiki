@@ -6,7 +6,7 @@ Connect to SFU CS's linux server:
     `$ ssh yourSfuId@linux.cs.sfu.ca`  
 Create a folder for yourself  
     `$ cd /cs/websites/opencoursehub.cs.sfu.ca/`  
-    `$ mkdir yourSfuId`  (change it to your actual SFU ID)  
+    `$ mkdir yourSfuId`  (change yourSfuId to your actual SFU ID)   
     `$ cd yourSfuId`
 
 # Grav Open Course Hub Releases
@@ -16,8 +16,8 @@ For a simple single course install, the `grav-skeleton-open-matter-course-hub-si
 
 ## Grav Site template
 Download the template of your choice (fill in the correct full path). For example, it might look like:  
-`$ cd /cs/websites/opencoursehub.cs.sfu.ca/bfraser`  
-`$ wget https://github.com/hibbitts-design/grav-skeleton-course-hub/releases/download/v3.0.0/grav-skeleton-open-matter-multicourse-hub-site.zip`
+`$ cd /cs/websites/opencoursehub.cs.sfu.ca/yourSfuId`  (change yourSfuId to your actual SFU ID)  
+`$ wget https://github.com/hibbitts-design/grav-skeleton-course-hub/releases/latest/download/grav-skeleton-open-matter-course-hub-site.zip`
 
 Extract Paul template's ZIP (may need to use sudo for each command if doing this on a home machine). Change `grav-cms` to another name if you prefer.  
 `$ unzip grav-skeleton-open-matter-multicourse-hub-site.zip`  
@@ -25,31 +25,27 @@ Extract Paul template's ZIP (may need to use sudo for each command if doing this
 `$ chmod -R 777 grav-cms`  
 
 View your website  
-`https://opencoursehub.cs.sfu.ca/yourSfuId/grav-cms/` (change yourSfuId)  
+`https://opencoursehub.cs.sfu.ca/yourSfuId/grav-cms/`  (change yourSfuId to your actual SFU ID) 
 If you are getting a blank page then double check the `chmod` command
-
-If on a personal machine, you may need to enable the Grav Admin panel:  
-`$ cd /var/www/html/grav-course-websites`  
-`$ sudo bin/gpm install admin`
 
 # CS Server
 To browse to the server, use the URL:  
-    `https://opencoursehub.cs.sfu.ca/yourSfuId/grav-cms/`  (change yourSfuId)
+    `https://opencoursehub.cs.sfu.ca/yourSfuId/grav-cms/`  (change yourSfuId to your actual SFU ID) 
 
 To access the admin panel, use the URL:  
-    `https://opencoursehub.cs.sfu.ca/bfraser/grav-cms/admin/`  (change yourSfuId)
+    `https://opencoursehub.cs.sfu.ca/yourSfuId/grav-cms/admin/`  (change yourSfuId to your actual SFU ID) 
 
-## Admin and Sync Plugin Setup
+## Admin and Sync Plugin Setup for SFU GitLab
 The content of your website can be pulled automatically from a GitLab repo.
 1. Create GitLab repo with an initial commit (creates master!)
 2. Access the admin panel, use the URL:
-    `https://opencoursehub.cs.sfu.ca/bfraser/grav-cms/admin/`  (change yourSfuId)
+    `https://opencoursehub.cs.sfu.ca/yourSfuId/grav-cms/admin/`  (change yourSfuId to your actual SFU ID) 
 3. Set a new user name and password for yourself. Don't use your SFU password.
 4. In the Grav admin panel, browse to Plugins --> Git Sync
 5. Configure with:
     * Hosting Service: Other
     * Git Repository: https://csil-git1.cs.surrey.sfu.ca/bfraser/grav-course-websites.git (MUST BE HTTPS)
-    * Git User: yourSfuId  (change to your ID; for example, mine is `bfraser`!)
+    * Git User: yourSfuId  (change yourSfuId to your actual SFU ID)
     * Git Password or Token:
       - Go to your Git (GitLab?) repository
       - Go to Settings --> Access Tokens
@@ -59,13 +55,13 @@ The content of your website can be pulled automatically from a GitLab repo.
     * Web Hook Secret: "Enabled"
 6. In GitLab, setup a webhook to notify Grav on repo changes
     * Setup in GitLab at   
-      `https://csil-git1.cs.surrey.sfu.ca/yourUserId/yourRepo/settings/hooks`
+      `https://csil-git1.cs.surrey.sfu.ca/yourUserId/yourRepo/settings/hooks`  (change yourSfuId to your actual SFU ID)
     * Integration URL:  
-      `https://opencoursehub.cs.sfu.ca/yourUserId/grav-cms/_git-sync-boteuhoeuxyzoeuxyzxyz`  
-        (last part changes; copy it from Grav Git Plugin page)
+      `https://opencoursehub.cs.sfu.ca/yourUserId/grav-cms/_git-sync-xxxxxxxxxxxxxxxxxxxx`  
+        (copy the actual URL from the Grav Git Sync Plugin page)
     * Secret Token:     copy "Web Hook Secret" from grav git plugin page
     * Trigger:          Select **"Push Events"** and **"Enable SSL verification"**
-7. In Grav Admin's Git Plugin page, setup folders to Sync: `pages`, `themes`, `solutions` (**not** `config`: blows away this setup!)
+7. In Grav Admin's Git Plugin page, setup folders to Sync: just `pages` is recommended to begin with.
 
 # Creating a locked `solutions` folder (Optional)
 If you want to use SFU's authentication to lock access to some course solutions (via .htaccess files), you can
