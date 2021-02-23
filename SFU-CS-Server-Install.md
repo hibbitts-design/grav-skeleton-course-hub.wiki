@@ -1,6 +1,8 @@
 These directions will guide you through setting up Grav Skeleton Open Matter Course Hub on `/cs/websites/opencoursehub.cs.sfu.ca/`  
 Grav Open Course Hub Skeleton created by Paul Hibbitts, directions written by Brian Fraser.
 
+! Please remember that since no student data is stored on the Grav Open Course Hub itself it can be installed on any Webserver running at least PHP 7.3.6.
+
 # SSH Access to Server
 Connect to SFU CS's linux server:  
     `$ ssh yourSfuId@linux.cs.sfu.ca`  
