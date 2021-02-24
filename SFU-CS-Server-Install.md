@@ -18,7 +18,7 @@ For a simple single course install, the `grav-skeleton-open-matter-course-hub-si
 
 ## Grav Site template
 Verify you are in the desired folder (i.e. `/cs/websites/opencoursehub.cs.sfu.ca/yourSfuId`) and then download the Grav skeleton of your choice. For example, it might look like:  
-`$ wget https://github.com/hibbitts-design/grav-skeleton-course-hub/releases/latest/download/grav-skeleton-open-matter-course-hub-site.zip` for a single course site OR
+`$ wget https://github.com/hibbitts-design/grav-skeleton-course-hub/releases/latest/download/grav-skeleton-open-matter-course-hub-site.zip` for a single course site or
 `$ wget https://github.com/hibbitts-design/grav-skeleton-course-hub/releases/latest/download/grav-skeleton-open-matter-multicourse-hub-site.zip` for a multicourse site
 
 Extract Paul template's ZIP (may need to use sudo for each command if doing this on a home machine). Change `grav` to another name if you prefer. 
